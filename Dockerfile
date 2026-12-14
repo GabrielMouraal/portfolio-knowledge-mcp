@@ -16,4 +16,4 @@ RUN python -c "from fastembed import TextEmbedding; TextEmbedding(model_name='BA
 COPY ./app ./app
 
 # O Cloud Run injeta a variável PORT automaticamente (padrão 8080)
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-7860}"]
