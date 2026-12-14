@@ -1,11 +1,17 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, HTTPException
 from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from app.github_sync import fetch_all_markdown_files, upsert_markdown_file
 from app.rag_engine import HybridKnowledgeEngine
 
 rag_engine = HybridKnowledgeEngine()
-mcp = MCPServer("Gabriel Portfolio & Knowledge Base")
+mcp = MCPServer(
+    "Gabriel Portfolio & Knowledge Base",
+    transport_security=TransportSecuritySettings(
+        enable_dns_rebinding_protection=False
+    ),
+)
 
 
 async def sync_knowledge_base() -> int:
