@@ -6,12 +6,7 @@ from app.github_sync import fetch_all_markdown_files, upsert_markdown_file
 from app.rag_engine import HybridKnowledgeEngine
 
 rag_engine = HybridKnowledgeEngine()
-mcp = MCPServer(
-    "Gabriel Portfolio & Knowledge Base",
-    transport_security=TransportSecuritySettings(
-        enable_dns_rebinding_protection=False
-    ),
-)
+mcp = MCPServer("Gabriel Portfolio & Knowledge Base")
 
 
 async def sync_knowledge_base() -> int:
@@ -84,5 +79,12 @@ async def github_webhook(request: Request):
     raise HTTPException(status_code=400, detail="Evento não suportado")
 
 
-# Monta o servidor MCP Streamable HTTP (rota final fica /mcp)
-app.mount("/", mcp.streamable_http_app())
+# Monta o servidor MCP Streamable HTTP com proteção DNS rebinding desativada para nuvem
+app.mount(
+    "/",
+    mcp.streamable_http_app(
+        transport_security=TransportSecuritySettings(
+            enable_dns_rebinding_protection=False
+        )
+    ),
+)
